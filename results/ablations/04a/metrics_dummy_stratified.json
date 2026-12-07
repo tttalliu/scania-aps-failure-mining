@@ -1,0 +1,72 @@
+{
+  "model": "dummy_stratified",
+  "best_params": {
+    "model__strategy": "stratified"
+  },
+  "train": {
+    "threshold": 0.5,
+    "precision": 0.017114914425427872,
+    "recall": 0.0175,
+    "f1": 0.0173053152039555,
+    "roc_auc": 0.5002330508474576,
+    "pr_auc": 0.016674511002444988,
+    "confusion_matrix": [
+      [
+        46396,
+        804
+      ],
+      [
+        786,
+        14
+      ]
+    ],
+    "fp": 804,
+    "fn": 786,
+    "cost": 401040,
+    "cost_per_1000": 8355.0
+  },
+  "val": {
+    "threshold": 0.5,
+    "precision": 0.01098901098901099,
+    "recall": 0.01,
+    "f1": 0.010471204188481676,
+    "roc_auc": 0.4973728813559322,
+    "pr_auc": 0.01660989010989011,
+    "confusion_matrix": [
+      [
+        11620,
+        180
+      ],
+      [
+        198,
+        2
+      ]
+    ],
+    "fp": 180,
+    "fn": 198,
+    "cost": 100800,
+    "cost_per_1000": 8400.0,
+    "at_cost_optimal_threshold": {
+      "threshold": 1.0000000000000002,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.4973728813559322,
+      "pr_auc": 0.01660989010989011,
+      "confusion_matrix": [
+        [
+          11800,
+          0
+        ],
+        [
+          200,
+          0
+        ]
+      ],
+      "fp": 0,
+      "fn": 200,
+      "cost": 100000,
+      "cost_per_1000": 8333.333333333334
+    }
+  }
+}

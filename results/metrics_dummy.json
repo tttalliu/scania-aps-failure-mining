@@ -1,0 +1,72 @@
+{
+  "model": "dummy",
+  "best_params": {
+    "model__strategy": "most_frequent"
+  },
+  "train": {
+    "threshold": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "pr_auc": 0.016666666666666666,
+    "confusion_matrix": [
+      [
+        47200,
+        0
+      ],
+      [
+        800,
+        0
+      ]
+    ],
+    "fp": 0,
+    "fn": 800,
+    "cost": 400000,
+    "cost_per_1000": 8333.333333333334
+  },
+  "val": {
+    "threshold": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "pr_auc": 0.016666666666666666,
+    "confusion_matrix": [
+      [
+        11800,
+        0
+      ],
+      [
+        200,
+        0
+      ]
+    ],
+    "fp": 0,
+    "fn": 200,
+    "cost": 100000,
+    "cost_per_1000": 8333.333333333334,
+    "at_cost_optimal_threshold": {
+      "threshold": 5e-324,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.016666666666666666,
+      "confusion_matrix": [
+        [
+          11800,
+          0
+        ],
+        [
+          200,
+          0
+        ]
+      ],
+      "fp": 0,
+      "fn": 200,
+      "cost": 100000,
+      "cost_per_1000": 8333.333333333334
+    }
+  }
+}

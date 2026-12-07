@@ -1,0 +1,75 @@
+{
+  "model": "logreg_smote",
+  "best_params": {
+    "model__C": 0.1,
+    "model__class_weight": null,
+    "resampling": "SMOTE(random_state=42, default k_neighbors)",
+    "best_cv_average_precision": 0.779933089333788
+  },
+  "train": {
+    "threshold": 0.5,
+    "precision": 0.3559164733178654,
+    "recall": 0.95875,
+    "f1": 0.5191201353637902,
+    "roc_auc": 0.9933703919491526,
+    "pr_auc": 0.8163618251337695,
+    "confusion_matrix": [
+      [
+        45812,
+        1388
+      ],
+      [
+        33,
+        767
+      ]
+    ],
+    "fp": 1388,
+    "fn": 33,
+    "cost": 30380,
+    "cost_per_1000": 632.9166666666666
+  },
+  "val": {
+    "threshold": 0.5,
+    "precision": 0.32358003442340794,
+    "recall": 0.94,
+    "f1": 0.4814340588988476,
+    "roc_auc": 0.989775847457627,
+    "pr_auc": 0.7788705651848086,
+    "confusion_matrix": [
+      [
+        11407,
+        393
+      ],
+      [
+        12,
+        188
+      ]
+    ],
+    "fp": 393,
+    "fn": 12,
+    "cost": 9930,
+    "cost_per_1000": 827.5,
+    "at_cost_optimal_threshold": {
+      "threshold": 0.35859111429428786,
+      "precision": 0.276410998552822,
+      "recall": 0.955,
+      "f1": 0.4287317620650954,
+      "roc_auc": 0.989775847457627,
+      "pr_auc": 0.7788705651848086,
+      "confusion_matrix": [
+        [
+          11300,
+          500
+        ],
+        [
+          9,
+          191
+        ]
+      ],
+      "fp": 500,
+      "fn": 9,
+      "cost": 9500,
+      "cost_per_1000": 791.6666666666666
+    }
+  }
+}

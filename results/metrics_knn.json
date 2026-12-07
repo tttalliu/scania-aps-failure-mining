@@ -1,0 +1,74 @@
+{
+  "model": "knn",
+  "best_params": {
+    "model__n_neighbors": 51,
+    "model__weights": "distance",
+    "best_cv_average_precision": 0.7219661902699679
+  },
+  "train": {
+    "threshold": 0.5,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "confusion_matrix": [
+      [
+        47200,
+        0
+      ],
+      [
+        0,
+        800
+      ]
+    ],
+    "fp": 0,
+    "fn": 0,
+    "cost": 0,
+    "cost_per_1000": 0.0
+  },
+  "val": {
+    "threshold": 0.5,
+    "precision": 0.8947368421052632,
+    "recall": 0.425,
+    "f1": 0.576271186440678,
+    "roc_auc": 0.9697269067796611,
+    "pr_auc": 0.7410065608302808,
+    "confusion_matrix": [
+      [
+        11790,
+        10
+      ],
+      [
+        115,
+        85
+      ]
+    ],
+    "fp": 10,
+    "fn": 115,
+    "cost": 57600,
+    "cost_per_1000": 4800.0,
+    "at_cost_optimal_threshold": {
+      "threshold": 0.018224171328737087,
+      "precision": 0.2315151515151515,
+      "recall": 0.955,
+      "f1": 0.3726829268292683,
+      "roc_auc": 0.9697269067796611,
+      "pr_auc": 0.7410065608302808,
+      "confusion_matrix": [
+        [
+          11166,
+          634
+        ],
+        [
+          9,
+          191
+        ]
+      ],
+      "fp": 634,
+      "fn": 9,
+      "cost": 10840,
+      "cost_per_1000": 903.3333333333334
+    }
+  }
+}

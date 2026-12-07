@@ -1,0 +1,29 @@
+{
+  "seconds": {
+    "dummy": 1.740511178970337,
+    "dummy_stratified": 1.715782880783081,
+    "logreg": 38.850053787231445,
+    "logreg_balanced": 61.15075922012329,
+    "logreg_smote": 127.76647520065308,
+    "knn": 133.82729744911194,
+    "knn_raw": 30.484615802764893,
+    "knn_pca": 19.28570008277893
+  },
+  "smoke": false,
+  "n_splits": 3,
+  "seed": 42,
+  "preprocessing": {
+    "engineered": true,
+    "selection": false,
+    "pca": false,
+    "signed_log1p": true
+  },
+  "n_jobs": 2,
+  "versions": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "imblearn": "0.14.2",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}

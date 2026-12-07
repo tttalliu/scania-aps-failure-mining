@@ -1,0 +1,8 @@
+{
+  "all_negative_cost": 100000,
+  "all_positive_cost": 118000,
+  "all_negative_cost_per_1000": 8333.333333333334,
+  "all_positive_cost_per_1000": 9833.333333333334,
+  "n_val": 12000,
+  "val_pos": 200
+}

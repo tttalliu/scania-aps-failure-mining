@@ -1,0 +1,65 @@
+{
+  "expected_published": {
+    "train_rows": 60000,
+    "test_rows": 16000,
+    "predictors": 170
+  },
+  "actual": {
+    "train_rows": 60000,
+    "test_rows": 16000,
+    "predictors": 170
+  },
+  "train_class_counts": {
+    "neg": 59000,
+    "pos": 1000
+  },
+  "missing": {
+    "overall_share": 0.08333480392156863,
+    "columns_gt_50pct": 8,
+    "columns_gt_70pct": 7,
+    "columns_gt_90pct": 0,
+    "constant_columns": 1
+  },
+  "invalid": {
+    "negative_values": 0,
+    "inf_values": 0
+  },
+  "outliers": {
+    "columns_iqr_zero": 46,
+    "columns_gt10pct_outside": 59
+  },
+  "duplicates": {
+    "distinct_predictor_rows": 60000,
+    "extra_duplicate_rows": 0,
+    "groups_gt1": 0,
+    "extra_exact_predictor_label_repeats": 0,
+    "conflicting_label_groups": 0,
+    "conflicting_label_rows": 0,
+    "test_rows_matching_train_predictors": 0
+  },
+  "split": {
+    "method": "train_test_split(stratify=y, test_size=0.20, seed=42)",
+    "seed": 42,
+    "train": {
+      "rows": 48000,
+      "positives": 800,
+      "negatives": 47200,
+      "positive_share": 0.016666666666666666
+    },
+    "val": {
+      "rows": 12000,
+      "positives": 200,
+      "negatives": 11800,
+      "positive_share": 0.016666666666666666
+    },
+    "test": {
+      "rows": 16000
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "scikit_learn": "1.9.1"
+  }
+}

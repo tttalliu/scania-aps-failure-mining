@@ -1,0 +1,264 @@
+{
+  "smoke": false,
+  "seed": 42,
+  "cv": "StratifiedGroupKFold(3, shuffle, seed 42)",
+  "logreg_settings": {
+    "C": 1,
+    "class_weight": null
+  },
+  "preprocessing_sensitivity": [
+    {
+      "variant": "baseline (04a setting): median + indicators, filter 70%",
+      "n_features": 353,
+      "cv_ap_mean": 0.8289642616251108,
+      "cv_ap_sd": 0.01434368591700689,
+      "val_ap": 0.8239092871132976,
+      "val_roc_auc": 0.9930601694915254,
+      "val_cost_per_1000_at_val_opt_thr": 705.8333333333334,
+      "fn": 8,
+      "fp": 447,
+      "d_val_ap_vs_baseline": 0.0
+    },
+    {
+      "variant": "imputer: mean",
+      "n_features": 353,
+      "cv_ap_mean": 0.8294072969676486,
+      "cv_ap_sd": 0.0154912940836611,
+      "val_ap": 0.8226924952132136,
+      "val_roc_auc": 0.993250847457627,
+      "val_cost_per_1000_at_val_opt_thr": 673.3333333333334,
+      "fn": 7,
+      "fp": 458,
+      "d_val_ap_vs_baseline": -0.0012167919000839467
+    },
+    {
+      "variant": "imputer: zero",
+      "n_features": 353,
+      "cv_ap_mean": 0.8280785822070663,
+      "cv_ap_sd": 0.01443328079890345,
+      "val_ap": 0.8222518589720562,
+      "val_roc_auc": 0.9929906779661017,
+      "val_cost_per_1000_at_val_opt_thr": 686.6666666666666,
+      "fn": 8,
+      "fp": 424,
+      "d_val_ap_vs_baseline": -0.0016574281412413683
+    },
+    {
+      "variant": "median, no missing indicators",
+      "n_features": 178,
+      "cv_ap_mean": 0.8137747847373981,
+      "cv_ap_sd": 0.01982826756524703,
+      "val_ap": 0.8091918409407641,
+      "val_roc_auc": 0.9909199152542373,
+      "val_cost_per_1000_at_val_opt_thr": 690.0,
+      "fn": 9,
+      "fp": 378,
+      "d_val_ap_vs_baseline": -0.014717446172533455
+    },
+    {
+      "variant": "filter 50%",
+      "n_features": 351,
+      "cv_ap_mean": 0.8282831121211688,
+      "cv_ap_sd": 0.012806919323262195,
+      "val_ap": 0.8205015832517991,
+      "val_roc_auc": 0.9929067796610169,
+      "val_cost_per_1000_at_val_opt_thr": 712.5,
+      "fn": 8,
+      "fp": 455,
+      "d_val_ap_vs_baseline": -0.003407703861498468
+    },
+    {
+      "variant": "filter 90%",
+      "n_features": 367,
+      "cv_ap_mean": 0.8335906413472031,
+      "cv_ap_sd": 0.013255433328027167,
+      "val_ap": 0.8253383590175134,
+      "val_roc_auc": 0.9921635593220339,
+      "val_cost_per_1000_at_val_opt_thr": 814.1666666666666,
+      "fn": 11,
+      "fp": 427,
+      "d_val_ap_vs_baseline": 0.0014290719042158173
+    },
+    {
+      "variant": "no missingness filter (constant only)",
+      "n_features": 367,
+      "cv_ap_mean": 0.8335906413472031,
+      "cv_ap_sd": 0.013255433328027167,
+      "val_ap": 0.8253383590175134,
+      "val_roc_auc": 0.9921635593220339,
+      "val_cost_per_1000_at_val_opt_thr": 814.1666666666666,
+      "fn": 11,
+      "fp": 427,
+      "d_val_ap_vs_baseline": 0.0014290719042158173
+    },
+    {
+      "variant": "toggle signed log1p (opposite of baseline)",
+      "n_features": 353,
+      "cv_ap_mean": 0.38927280103268536,
+      "cv_ap_sd": 0.02148801822285156,
+      "val_ap": 0.38987680497981153,
+      "val_roc_auc": 0.642445127118644,
+      "val_cost_per_1000_at_val_opt_thr": 4105.0,
+      "fn": 92,
+      "fp": 326,
+      "d_val_ap_vs_baseline": -0.43403248213348605
+    }
+  ],
+  "cost_scenarios": {
+    "fp_cost": 10,
+    "fn_penalties": [
+      250,
+      500,
+      1000
+    ],
+    "models": [
+      "dummy",
+      "logreg",
+      "knn"
+    ],
+    "models_not_found": [
+      "decision_tree",
+      "random_forest",
+      "xgboost"
+    ],
+    "table": [
+      {
+        "model": "dummy",
+        "fn_penalty": 250,
+        "opt_threshold": 5e-324,
+        "fp": 0,
+        "fn": 200,
+        "cost": 50000,
+        "cost_per_1000": 4166.666666666667,
+        "cost_per_1000_at_0_5": 4166.666666666667
+      },
+      {
+        "model": "dummy",
+        "fn_penalty": 500,
+        "opt_threshold": 5e-324,
+        "fp": 0,
+        "fn": 200,
+        "cost": 100000,
+        "cost_per_1000": 8333.333333333334,
+        "cost_per_1000_at_0_5": 8333.333333333334
+      },
+      {
+        "model": "dummy",
+        "fn_penalty": 1000,
+        "opt_threshold": 0.0,
+        "fp": 11800,
+        "fn": 0,
+        "cost": 118000,
+        "cost_per_1000": 9833.333333333334,
+        "cost_per_1000_at_0_5": 16666.666666666668
+      },
+      {
+        "model": "logreg",
+        "fn_penalty": 250,
+        "opt_threshold": 0.0331448456639557,
+        "fp": 322,
+        "fn": 12,
+        "cost": 6220,
+        "cost_per_1000": 518.3333333333334,
+        "cost_per_1000_at_0_5": 1315.0
+      },
+      {
+        "model": "logreg",
+        "fn_penalty": 500,
+        "opt_threshold": 0.0183574930706812,
+        "fp": 447,
+        "fn": 8,
+        "cost": 8470,
+        "cost_per_1000": 705.8333333333334,
+        "cost_per_1000_at_0_5": 2606.6666666666665
+      },
+      {
+        "model": "logreg",
+        "fn_penalty": 1000,
+        "opt_threshold": 0.0061958989182636,
+        "fp": 833,
+        "fn": 4,
+        "cost": 12330,
+        "cost_per_1000": 1027.5,
+        "cost_per_1000_at_0_5": 5190.0
+      },
+      {
+        "model": "knn",
+        "fn_penalty": 250,
+        "opt_threshold": 0.0435529752256126,
+        "fp": 269,
+        "fn": 21,
+        "cost": 7940,
+        "cost_per_1000": 661.6666666666666,
+        "cost_per_1000_at_0_5": 2404.1666666666665
+      },
+      {
+        "model": "knn",
+        "fn_penalty": 500,
+        "opt_threshold": 0.018224171328737,
+        "fp": 634,
+        "fn": 9,
+        "cost": 10840,
+        "cost_per_1000": 903.3333333333334,
+        "cost_per_1000_at_0_5": 4800.0
+      },
+      {
+        "model": "knn",
+        "fn_penalty": 1000,
+        "opt_threshold": 0.018224171328737,
+        "fp": 634,
+        "fn": 9,
+        "cost": 15340,
+        "cost_per_1000": 1278.3333333333333,
+        "cost_per_1000_at_0_5": 9591.666666666666
+      }
+    ],
+    "lowest_cost_model_per_scenario": [
+      {
+        "fn_penalty": 250,
+        "model": "logreg",
+        "cost_per_1000": 518.3333333333334
+      },
+      {
+        "fn_penalty": 500,
+        "model": "logreg",
+        "cost_per_1000": 705.8333333333334
+      },
+      {
+        "fn_penalty": 1000,
+        "model": "logreg",
+        "cost_per_1000": 1027.5
+      }
+    ]
+  },
+  "logreg_crossfit_threshold": [
+    {
+      "fn_penalty": 250,
+      "thr_from_oof_train": 0.027190043519217322,
+      "thr_tuned_on_val": 0.03314484566395572,
+      "val_cost_per_1000_oof_thr": 549.1666666666666,
+      "val_cost_per_1000_val_tuned": 518.3333333333334
+    },
+    {
+      "fn_penalty": 500,
+      "thr_from_oof_train": 0.02607336781489136,
+      "thr_tuned_on_val": 0.018357493070681265,
+      "val_cost_per_1000_oof_thr": 806.6666666666666,
+      "val_cost_per_1000_val_tuned": 705.8333333333334
+    },
+    {
+      "fn_penalty": 1000,
+      "thr_from_oof_train": 0.014432183561752611,
+      "thr_tuned_on_val": 0.00619589891826365,
+      "val_cost_per_1000_oof_thr": 1104.1666666666667,
+      "val_cost_per_1000_val_tuned": 1027.5
+    }
+  ],
+  "limitations": "Robustness checks use a single internal train/validation split of development data, so validation estimates carry sampling uncertainty (few hundred positives at most). Thresholds tuned and scored on the same validation rows are optimistic; the cross-fitted check only partly addresses this. Scenario costs (FN penalty 250/500/1000) are illustrative variations of the benchmark cost, not verified real-world financial estimates. Predictors are anonymised, so sensitivity to imputation or filtering cannot be interpreted physically. No vehicle or time information exists, so robustness to new vehicles or later periods is untested. The official test set was not used here.",
+  "environment": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}

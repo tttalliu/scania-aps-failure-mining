@@ -1,0 +1,79 @@
+{
+  "model": "knn_pca",
+  "best_params": {
+    "model__n_neighbors": 51,
+    "model__weights": "distance",
+    "preprocessing": {
+      "engineered": true,
+      "pca": true,
+      "signed_log1p": true
+    },
+    "cv_average_precision_mean": 0.7124328361940728
+  },
+  "train": {
+    "threshold": 0.5,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "confusion_matrix": [
+      [
+        47200,
+        0
+      ],
+      [
+        0,
+        800
+      ]
+    ],
+    "fp": 0,
+    "fn": 0,
+    "cost": 0,
+    "cost_per_1000": 0.0
+  },
+  "val": {
+    "threshold": 0.5,
+    "precision": 0.8181818181818182,
+    "recall": 0.45,
+    "f1": 0.5806451612903226,
+    "roc_auc": 0.9671190677966102,
+    "pr_auc": 0.7246466845164583,
+    "confusion_matrix": [
+      [
+        11780,
+        20
+      ],
+      [
+        110,
+        90
+      ]
+    ],
+    "fp": 20,
+    "fn": 110,
+    "cost": 55200,
+    "cost_per_1000": 4600.0,
+    "at_cost_optimal_threshold": {
+      "threshold": 0.03838001954184741,
+      "precision": 0.3412844036697248,
+      "recall": 0.93,
+      "f1": 0.4993288590604027,
+      "roc_auc": 0.9671190677966102,
+      "pr_auc": 0.7246466845164583,
+      "confusion_matrix": [
+        [
+          11441,
+          359
+        ],
+        [
+          14,
+          186
+        ]
+      ],
+      "fp": 359,
+      "fn": 14,
+      "cost": 10590,
+      "cost_per_1000": 882.5
+    }
+  }
+}

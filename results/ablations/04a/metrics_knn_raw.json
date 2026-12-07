@@ -1,0 +1,78 @@
+{
+  "model": "knn_raw",
+  "best_params": {
+    "model__n_neighbors": 51,
+    "model__weights": "distance",
+    "preprocessing": {
+      "engineered": false,
+      "signed_log1p": true
+    },
+    "cv_average_precision_mean": 0.7179112943938483
+  },
+  "train": {
+    "threshold": 0.5,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "confusion_matrix": [
+      [
+        47200,
+        0
+      ],
+      [
+        0,
+        800
+      ]
+    ],
+    "fp": 0,
+    "fn": 0,
+    "cost": 0,
+    "cost_per_1000": 0.0
+  },
+  "val": {
+    "threshold": 0.5,
+    "precision": 0.8958333333333334,
+    "recall": 0.43,
+    "f1": 0.581081081081081,
+    "roc_auc": 0.9674487288135593,
+    "pr_auc": 0.7364515305154263,
+    "confusion_matrix": [
+      [
+        11790,
+        10
+      ],
+      [
+        114,
+        86
+      ]
+    ],
+    "fp": 10,
+    "fn": 114,
+    "cost": 57100,
+    "cost_per_1000": 4758.333333333333,
+    "at_cost_optimal_threshold": {
+      "threshold": 0.02000679131297933,
+      "precision": 0.2822822822822823,
+      "recall": 0.94,
+      "f1": 0.4341801385681293,
+      "roc_auc": 0.9674487288135593,
+      "pr_auc": 0.7364515305154263,
+      "confusion_matrix": [
+        [
+          11322,
+          478
+        ],
+        [
+          12,
+          188
+        ]
+      ],
+      "fp": 478,
+      "fn": 12,
+      "cost": 10780,
+      "cost_per_1000": 898.3333333333334
+    }
+  }
+}

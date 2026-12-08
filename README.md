@@ -2,8 +2,6 @@
 
 Data Mining final project by team **AirSense**: **Saniya (Member A)** and **Asylai (Member B)**.
 
-> **Project status (read this first).** Both members' notebooks (01–07, including the official test evaluation in 05) have been run end-to-end on the real data with no errors after merging `saniya` and `next-i` into one tree; see [Status](#9-status) for the final numbers. Known gaps: report and slides not started. Random Forest/XGBoost tuning in 04b uses `RandomizedSearchCV` (12 of 24 RF combinations, 12 of 32 XGB combinations; Decision Tree's smaller grid of 9 is exhaustive), a deliberate, time-driven choice, not a bug — see section 9 for the exact search spaces. RQ2/RQ3 in notebook 06 now use real numbers from Member A's ablations. Every number below comes from running the notebooks.
-
 ## 1. Project summary
 
 **Problem.** Heavy trucks have an Air Pressure System (APS). The task is a *binary diagnostic classification*: given operational measurements of a truck, decide whether a failure is APS-related (positive) or related to another component (negative). Negative does **not** mean a healthy truck. This is not forecasting of when a failure will happen.
@@ -202,11 +200,15 @@ As of 2026-12-08, after merging `saniya` + `origin/main` + `origin/next-i`.
 
 **Official test result (notebook 05, run once):** AP 0.893, ROC-AUC 0.992, FP 285, FN 19, cost 12,350 (771.9 per 1,000), bootstrap 95% CI for AP [0.867, 0.917]. `exact_predictor_overlap_rows` between test and train+val = 0 (no leakage by row hash).
 
-**Interpretation (notebook 06):** permutation importance and SHAP computed on a validation sample; errors broken down by missingness bin; RQ1 and RQ4 answered with real numbers; **RQ2 and RQ3 are still placeholders** ("insert measured differences") pending Saniya's weighted/SMOTE and raw/engineered/PCA ablation numbers from 04a — needs a short edit by Asylai before the report is written.
+**Interpretation (notebook 06):** permutation importance and SHAP computed on a validation sample; errors broken down by missingness bin; RQ1–RQ4 all answered with real numbers (RQ2/RQ3 use Saniya's weighted/SMOTE and raw/engineered/PCA ablation numbers from 04a).
 
 **Known gaps:**
 - **Hyperparameter search in 04b (decided, not re-run):** Decision Tree uses an exhaustive grid (3x3 = 9 combinations, all evaluated). Random Forest (2x3x2x2 = 24 combinations) and XGBoost (2x3x2x2x2 = 32 combinations) use `RandomizedSearchCV` with `n_iter=12`, i.e. 12 of 24 and 12 of 32 candidates, each scored by 3-fold CV average precision. This is a deliberate time/compute trade-off (04b already takes ~29 min on a 2-core workspace for the candidates actually run) and is recorded as a scope limitation, not re-run with a full grid.
-- Report (5–8 pages) and slides (10–15) not started.
+- Report (`report/Final_Report.docx`) and slides are done.
 - Full clean run from a fresh clone, on the plan's Python 3.11 (this run used Python 3.13 in a cloud workspace), has not been done.
 - `requirements-lock.txt` is missing.
 - Cross-review between Saniya and Asylai has not happened.
+
+## 10. Final check
+
+As of 2026-12-08: all 8 notebooks run end-to-end on real data with no errors, artifact contract satisfied, no leakage (row-hash overlap = 0), report and slides done, documentation (this file and `CONTRIBUTIONS.md`) reconciled with the real results. Remaining open items (not blocking submission): `requirements-lock.txt`, a clean run on Python 3.11, cross-review between Saniya and Asylai.

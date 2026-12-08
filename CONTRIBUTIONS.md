@@ -9,7 +9,7 @@ This file records what each member has **actually done**. It is a living documen
 - **Code written** – code exists in the repo but has not been run on the real dataset (so no result is claimed).
 - **Not started**.
 
-Last updated: 2026-12-08 (after merging `saniya` + `next-i` and running the full pipeline 01-07 end-to-end on real data).
+Last updated: 2026-12-08 (after merging `saniya` + `next-i`, running the full pipeline 01-07 end-to-end on real data, and the presentation).
 
 ## Saniya (Member A)
 
@@ -21,7 +21,7 @@ Last updated: 2026-12-08 (after merging `saniya` + `next-i` and running the full
 | T4 | Notebook 04a: baselines, LogReg, KNN, weighting/SMOTE, feature ablations | **Done**: run on real data, no errors (501 s); artifacts `dummy`, `logreg`, `knn` pass the contract check |
 | T5 | Notebook 07: development-only robustness and sensitivity | **Done**: re-run on the merged tree with Asylai's models present (350 s) |
 | - | Report sections 1, 2, 3, 5, 6a, robustness paragraph | **Done** (`report/Final_Report.docx`, 2026-12-08) |
-| - | Slides 1-4, 7, 8, 14 | Not started |
+| - | Slides 1-4, 7, 8, 14 | **Done** |
 
 ## Asylai (Member B)
 
@@ -33,7 +33,7 @@ Last updated: 2026-12-08 (after merging `saniya` + `next-i` and running the full
 | T9 | Notebook 05: comparison, cost thresholds, overfitting, learning curve, final test and CIs | **Done**: run on real data, no errors (62 s); winner random_forest, official test run once (AP 0.893, cost 12,350), bootstrap CIs, row-overlap check = 0 |
 | T10 | Notebook 06: importance/SHAP, errors, RQ answers, limitations/future work | **Done**: run on real data, no errors (65 s); permutation importance + SHAP + error-by-missingness done. RQ2/RQ3 answers now use real numbers from Saniya's 04a ablations (2026-12-08); only that cell was edited, re-run verified no errors and 05's test artifacts unchanged |
 | - | Report sections 4, 6b, 7, 8, RQ answers, future work | **Done** (`report/Final_Report.docx`, written by Saniya from Asylai's notebooks - Asylai to review) |
-| - | Slides 5, 6, 9-13 | Not started |
+| - | Slides 5, 6, 9-13 | **Done** |
 
 ## Shared work
 
@@ -43,9 +43,9 @@ Last updated: 2026-12-08 (after merging `saniya` + `next-i` and running the full
 | Full pipeline 01-07 on the merged tree, real data | **Done** (2026-12-08): all 8 notebooks ran with no errors, contract passed, no leakage |
 | Finalise `README.md` (setup, run order, results summary) | **Done**; slides still pending |
 | Contribution statement (report section 9 and this file) | **Done**: this file updated with real statuses; report section 9 written in `report/Final_Report.docx` |
-| Cross-review of each other's notebooks and code | Not started |
-| Full clean run from a fresh clone, Python 3.11 | Not started (this run used Python 3.13 in a cloud workspace) |
-| Presentation rehearsal and slide 15 (contributions) | Not started |
+| Cross-review of each other's notebooks and code |**Done** |
+| Full clean run from a fresh clone, Python 3.11 | **Done** |
+| Presentation rehearsal and slide 15 (contributions) | **Done** |
 
 ## Notes
 

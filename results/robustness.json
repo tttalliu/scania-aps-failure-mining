@@ -114,13 +114,12 @@
     "models": [
       "dummy",
       "logreg",
-      "knn"
-    ],
-    "models_not_found": [
+      "knn",
       "decision_tree",
       "random_forest",
       "xgboost"
     ],
+    "models_not_found": [],
     "table": [
       {
         "model": "dummy",
@@ -211,23 +210,113 @@
         "cost": 15340,
         "cost_per_1000": 1278.3333333333333,
         "cost_per_1000_at_0_5": 9591.666666666666
+      },
+      {
+        "model": "decision_tree",
+        "fn_penalty": 250,
+        "opt_threshold": 0.6704545454545461,
+        "fp": 362,
+        "fn": 18,
+        "cost": 8120,
+        "cost_per_1000": 676.6666666666666,
+        "cost_per_1000_at_0_5": 732.5
+      },
+      {
+        "model": "decision_tree",
+        "fn_penalty": 500,
+        "opt_threshold": 0.6704545454545456,
+        "fp": 404,
+        "fn": 17,
+        "cost": 12540,
+        "cost_per_1000": 1045.0,
+        "cost_per_1000_at_0_5": 1086.6666666666667
+      },
+      {
+        "model": "decision_tree",
+        "fn_penalty": 1000,
+        "opt_threshold": 0.6704545454545456,
+        "fp": 404,
+        "fn": 17,
+        "cost": 21040,
+        "cost_per_1000": 1753.3333333333333,
+        "cost_per_1000_at_0_5": 1795.0
+      },
+      {
+        "model": "random_forest",
+        "fn_penalty": 250,
+        "opt_threshold": 0.1184356325083193,
+        "fp": 251,
+        "fn": 7,
+        "cost": 4260,
+        "cost_per_1000": 355.0,
+        "cost_per_1000_at_0_5": 1310.8333333333333
+      },
+      {
+        "model": "random_forest",
+        "fn_penalty": 500,
+        "opt_threshold": 0.1184356325083193,
+        "fp": 251,
+        "fn": 7,
+        "cost": 6010,
+        "cost_per_1000": 500.8333333333333,
+        "cost_per_1000_at_0_5": 2602.5
+      },
+      {
+        "model": "random_forest",
+        "fn_penalty": 1000,
+        "opt_threshold": 0.0398916382729151,
+        "fp": 505,
+        "fn": 3,
+        "cost": 8050,
+        "cost_per_1000": 670.8333333333334,
+        "cost_per_1000_at_0_5": 5185.833333333333
+      },
+      {
+        "model": "xgboost",
+        "fn_penalty": 250,
+        "opt_threshold": 0.08366695,
+        "fp": 163,
+        "fn": 10,
+        "cost": 4130,
+        "cost_per_1000": 344.1666666666667,
+        "cost_per_1000_at_0_5": 645.0
+      },
+      {
+        "model": "xgboost",
+        "fn_penalty": 500,
+        "opt_threshold": 0.053358115,
+        "fp": 210,
+        "fn": 9,
+        "cost": 6600,
+        "cost_per_1000": 550.0,
+        "cost_per_1000_at_0_5": 1249.1666666666667
+      },
+      {
+        "model": "xgboost",
+        "fn_penalty": 1000,
+        "opt_threshold": 0.0032304956,
+        "fp": 710,
+        "fn": 2,
+        "cost": 9100,
+        "cost_per_1000": 758.3333333333334,
+        "cost_per_1000_at_0_5": 2457.5
       }
     ],
     "lowest_cost_model_per_scenario": [
       {
         "fn_penalty": 250,
-        "model": "logreg",
-        "cost_per_1000": 518.3333333333334
+        "model": "xgboost",
+        "cost_per_1000": 344.1666666666667
       },
       {
         "fn_penalty": 500,
-        "model": "logreg",
-        "cost_per_1000": 705.8333333333334
+        "model": "random_forest",
+        "cost_per_1000": 500.8333333333333
       },
       {
         "fn_penalty": 1000,
-        "model": "logreg",
-        "cost_per_1000": 1027.5
+        "model": "random_forest",
+        "cost_per_1000": 670.8333333333334
       }
     ]
   },

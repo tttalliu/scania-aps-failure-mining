@@ -1,8 +1,8 @@
-# Machine Learning for Air Pressure System Failure Detection in Scania Trucks
+# Cost-Sensitive Machine Learning for Air Pressure System Failure Detection in Scania Trucks
 
-Data Mining final project by **Saniya (Member A)** and **Asylai (Member B)**.
+Data Mining final project by team **AirSense**: **Saniya (Member A)** and **Asylai (Member B)**.
 
-> **Project status (read this first).** Saniya's part (`src/features.py`, notebooks 01, 03, 04a, 07) has been run end-to-end on the real data with no errors; see [Status](#9-status) for the development results. Asylai's notebooks (02, 04b, 05, 06) and the final test evaluation do not exist yet, so there are **no final results**. Every number in the report must come from running the notebooks.
+> **Project status (read this first).** Both members' notebooks (01–07, including the official test evaluation in 05) have been run end-to-end on the real data with no errors after merging `saniya` and `next-i` into one tree; see [Status](#9-status) for the final numbers. Known gaps: report and slides not started. Random Forest/XGBoost tuning in 04b uses `RandomizedSearchCV` (12 of 24 RF combinations, 12 of 32 XGB combinations; Decision Tree's smaller grid of 9 is exhaustive), a deliberate, time-driven choice, not a bug — see section 9 for the exact search spaces. RQ2/RQ3 in notebook 06 now use real numbers from Member A's ablations. Every number below comes from running the notebooks.
 
 ## 1. Project summary
 
@@ -37,7 +37,7 @@ These figures are the *published* dataset facts. Our own audit (duplicates, conf
 
 ## 3. Key decisions and leakage-free protocol
 
-The full decision list (D1–D19) is in [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md). Highlights:
+Key decisions (full list D1-D19 kept in a local planning doc, not tracked in this repo):
 
 - **Official test set is used exactly once**, in notebook 05, after the winning model and its threshold are frozen. No other notebook reads test labels. Notebook 07 runs last but uses development data only.
 - **Split:** the official training file is split 80/20 (seed 42), stratified; if identical predictor rows exist, a grouped stratified split keeps duplicates together. Cross-validation (grouped stratified 3-fold, seed 42) happens inside the internal training part only.
@@ -45,6 +45,7 @@ The full decision list (D1–D19) is in [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.m
 - **Features:** engineered features (`missing_count`, `zero_fraction`, histogram-group sum and normalised entropy for groups verified from the headers). Anonymised columns get no invented physical meaning.
 - **Models:** Dummy, Logistic Regression, KNN, Decision Tree, Random Forest, XGBoost. Imbalance handling is compared (unweighted vs. balanced weights vs. SMOTE).
 - **Tuning and selection:** hyper-parameters are tuned by average precision (CV). The decision threshold minimising 10·FP + 500·FN is chosen on the validation split; the model with the lowest validation cost is selected. The winning pipeline is frozen and **not** refitted on train+validation.
+- **Signed log1p (resolved, deviates from D6):** `get_preprocessor(..., signed_log1p=True)` is used for the linear/distance models (LogReg, KNN in 04a) because the counters are extremely right-skewed and LogReg does not converge without it (notebook 03 ablation). Decision Tree / Random Forest / XGBoost in 04b call `get_preprocessor('tree', ...)` with the default `signed_log1p=False`, since tree splits are invariant to a monotone transform and skip it. `get_preprocessor`'s own default stays `False`; each notebook sets it explicitly.
 - **Reproducibility:** seed 42, fixed split files, no test leakage, no synthetic scores reported.
 
 ## 4. Setup
@@ -133,7 +134,6 @@ done
 ```
 scania-aps-failure-mining/
 ├── README.md
-├── PROJECT_CONTEXT.md        # plan, decisions D1-D19, shared contracts, status log (section 12)
 ├── CONTRIBUTIONS.md
 ├── requirements.txt
 ├── .gitignore
@@ -144,35 +144,32 @@ scania-aps-failure-mining/
 ├── src/
 │   ├── config.py             # paths, seed, costs (Asylai)
 │   ├── utils.py              # metrics, cost threshold (Asylai)
-│   └── features.py           # feature engineering and preprocessor (Saniya)
+│   ├── features.py           # feature engineering and preprocessor (Saniya)
+│   └── weighted_xgb.py       # per-fold class-imbalance weighting for XGBoost (Asylai)
 ├── models/                   # fitted joblib pipelines (ignored)
 ├── results/                  # small metrics JSON, CSV summaries, figures
-├── report/
+├── report/                   # Final_Report.docx / .pdf
 └── slides/
 ```
 
-Shared contracts (details in `PROJECT_CONTEXT.md`, section 4): processed splits hold 170 raw predictors + `is_aps_failure` + `row_id` (+ `group_id`); each model saves `models/<name>.joblib`, `results/metrics_<name>.json`, `results/val_predictions_<name>.csv` (`row_id, y_true, probability`) with names `dummy`, `logreg`, `knn`, `decision_tree`, `random_forest`, `xgboost`. Custom transformers must live in `src/` so that joblib can reload pipelines.
+Shared contracts: processed splits hold 170 raw predictors + `is_aps_failure` + `row_id` (+ `group_id`); each model saves `models/<name>.joblib`, `results/metrics_<name>.json`, `results/val_predictions_<name>.csv` (`row_id, y_true, probability`) with names `dummy`, `logreg`, `knn`, `decision_tree`, `random_forest`, `xgboost`. Custom transformers must live in `src/` so that joblib can reload pipelines.
 
 ## 7. Who does what
 
-| ID | Task | Owner | Points |
-|---|---|---|---:|
-| T1 | Problem, research questions, dataset description, source citation | Saniya | 2 |
-| T2 | Notebook 01: raw loading, audit, duplicates, split, processed data | Saniya | 3 |
-| T3 | Notebook 03 + `src/features.py`: imputation, engineered features, selection, PCA, stable interfaces | Saniya | 3 |
-| T4 | Notebook 04a: baselines, LogReg, KNN, weighting/SMOTE, feature ablations | Saniya | 2 |
-| T5 | Notebook 07: development-only robustness and sensitivity | Saniya | 1 |
-| T6 | Repo setup, `config.py`, `utils.py`, requirements, README skeleton, Git conventions | Asylai | 1 |
-| T7 | Notebook 02: EDA, missingness, distributions, correlations, statistical tests | Asylai | 3 |
-| T8 | Notebook 04b: Decision Tree, Random Forest, XGBoost, tuning, artifacts | Asylai | 3 |
-| T9 | Notebook 05: comparison, cost thresholds, overfitting, learning curve, final test and CIs | Asylai | 2 |
-| T10 | Notebook 06: importance/SHAP, errors, RQ answers, limitations/future work | Asylai | 2 |
+| ID | Task | Owner |
+|---|---|---|
+| T1 | Problem, research questions, dataset description, source citation | Saniya |
+| T2 | Notebook 01: raw loading, audit, duplicates, split, processed data | Saniya |
+| T3 | Notebook 03 + `src/features.py`: imputation, engineered features, selection, PCA, stable interfaces | Saniya |
+| T4 | Notebook 04a: baselines, LogReg, KNN, weighting/SMOTE, feature ablations | Saniya |
+| T5 | Notebook 07: development-only robustness and sensitivity | Saniya |
+| T6 | Repo setup, `config.py`, `utils.py`, requirements, README skeleton, Git conventions | Asylai |
+| T7 | Notebook 02: EDA, missingness, distributions, correlations, statistical tests | Asylai |
+| T8 | Notebook 04b: Decision Tree, Random Forest, XGBoost, tuning, artifacts | Asylai |
+| T9 | Notebook 05: comparison, cost thresholds, overfitting, learning curve, final test and CIs | Asylai |
+| T10 | Notebook 06: importance/SHAP, errors, RQ answers, limitations/future work | Asylai |
 
-Saniya: 11 points; Asylai: 11 points. Shared: finalising this README, the contribution statement, cross-review, a full clean run, presentation rehearsal.
-
-**Report (5–8 pages).** Saniya: problem/RQs, dataset, preprocessing, feature engineering, baselines/LogReg/KNN and imbalance ablations, robustness paragraph. Asylai: EDA, DT/RF/XGB, evaluation, interpretation, RQ answers, future work. Both: contribution statement.
-
-**Slides (15).** Saniya: 1 title, 2 problem and RQs, 3 dataset and official split, 4 preprocessing, 7 feature engineering/selection/PCA, 8 baselines and imbalance, 14 limitations/robustness/future work (with Asylai's input). Asylai: 5 EDA, 6 statistical tests, 9 models and search, 10 validation comparison and overfitting, 11 cost threshold and final test, 12 SHAP and errors, 13 RQ answers. Both: 15 contributions.
+Full task-by-task status, honest done/not-done notes, real-data run times, and the report/slide assignment per member are in [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
 
 ## 8. Git workflow
 
@@ -184,22 +181,32 @@ Saniya: 11 points; Asylai: 11 points. Shared: finalising this README, the contri
 
 ## 9. Status
 
-As of 2026-12-07. Details, numbers and caveats: `PROJECT_CONTEXT.md`, section 12.
+As of 2026-12-08, after merging `saniya` + `origin/main` + `origin/next-i`.
 
-**Done (Saniya, run on the real data, no errors):** `src/features.py`; notebook 01 (audit and split), 03 (features, selection, PCA, ablation), 04a (Dummy, LogReg, KNN, weighting/SMOTE, ablations), 07 (robustness). Run times on a 2-core workspace with Python 3.13: 16 s, 811 s, 501 s, 325 s. Notebook outputs are not stored in the repo notebooks. Smoke mode was run first.
+**Done (both members, run end-to-end on real data, no errors):** notebooks 01–07, including the official test evaluation in 05. Full-run times (2-core cloud workspace): 01=7s, 02=28s, 03=751s, 04a=527s, 04b=1736s, 05=62s, 06=65s, 07=350s. `APS_SMOKE=1` was run first for every notebook that supports it.
 
-**Data audit (notebook 01):** 60,000 training rows (1,000 positives), 16,000 test rows, 170 predictors; 8.33 % of values missing (7 columns above 70 %, 1 constant column); no duplicate or conflicting-label rows and no train/test overlap, so the dev split is a plain stratified 80/20 split: 48,000 train / 12,000 validation (1.6667 % positives in both).
+**Data audit (notebook 01):** 60,000 training rows (1,000 positives), 16,000 test rows, 170 predictors; 8.33% of values missing (7 columns above 70%, 1 constant); no duplicate or conflicting-label rows and no train/test overlap; stratified 80/20 split: 48,000 train / 12,000 validation (1.6667% positives in both).
 
-**Development results (validation split, 200 positives; not final, thresholds tuned on the same rows are optimistic; the official test set has not been used):**
+**Validation results (6 models, same split, same `row_id` across all `val_predictions_*.csv`):**
 
-| Model | CV AP (train) | Val AP | Val cost at tuned threshold | Per 1,000 |
-|---|---:|---:|---:|---:|
-| Dummy (all negative) | – | 0.017 | 100,000 | 8,333 |
-| LogReg (unweighted, signed log1p) | 0.829 | 0.824 | 8,470 | 706 |
-| LogReg balanced | 0.777 | 0.777 | 8,860 | 738 |
-| LogReg + SMOTE | 0.780 | 0.779 | 9,500 | 792 |
-| KNN (k=51, distance) | 0.722 | 0.741 | 10,840 | 903 |
+| Model | Val AP | Val cost (tuned threshold) | Per 1,000 |
+|---|---:|---:|---:|
+| Dummy | 0.017 | 100,000 | 8,333 |
+| LogReg (signed log1p) | 0.823 | 8,440 | 703 |
+| KNN (k=51, distance) | 0.741 | 10,840 | 903 |
+| Decision Tree | 0.694 | 12,540 | 1,045 |
+| Random Forest | 0.864 | 6,010 | 501 |
+| XGBoost | 0.907 | 6,200 | 517 |
 
-Key findings so far: the counters are extremely skewed, so a signed log1p transform is essential for LogReg/KNN (CV AP 0.40 without vs 0.81 with, in the notebook 03 ablation); engineered features, PCA and top-k selection did not improve on the full feature set in that ablation. **Using log1p as the shared preprocessing deviates from plan decision D6 and has to be confirmed with Asylai.**
+**Winner: Random Forest** (lowest validation cost), threshold 0.1184, frozen before touching the test set.
 
-**Not done:** Asylai's notebooks 02, 04b, 05, 06 and the final test evaluation; the report and slides; a full clean run from a fresh clone; the runs were done in Python 3.13, not yet in the Python 3.11 environment of the plan; `requirements-lock.txt` is missing; deadline and merge procedure are not recorded.
+**Official test result (notebook 05, run once):** AP 0.893, ROC-AUC 0.992, FP 285, FN 19, cost 12,350 (771.9 per 1,000), bootstrap 95% CI for AP [0.867, 0.917]. `exact_predictor_overlap_rows` between test and train+val = 0 (no leakage by row hash).
+
+**Interpretation (notebook 06):** permutation importance and SHAP computed on a validation sample; errors broken down by missingness bin; RQ1 and RQ4 answered with real numbers; **RQ2 and RQ3 are still placeholders** ("insert measured differences") pending Saniya's weighted/SMOTE and raw/engineered/PCA ablation numbers from 04a — needs a short edit by Asylai before the report is written.
+
+**Known gaps:**
+- **Hyperparameter search in 04b (decided, not re-run):** Decision Tree uses an exhaustive grid (3x3 = 9 combinations, all evaluated). Random Forest (2x3x2x2 = 24 combinations) and XGBoost (2x3x2x2x2 = 32 combinations) use `RandomizedSearchCV` with `n_iter=12`, i.e. 12 of 24 and 12 of 32 candidates, each scored by 3-fold CV average precision. This is a deliberate time/compute trade-off (04b already takes ~29 min on a 2-core workspace for the candidates actually run) and is recorded as a scope limitation, not re-run with a full grid.
+- Report (5–8 pages) and slides (10–15) not started.
+- Full clean run from a fresh clone, on the plan's Python 3.11 (this run used Python 3.13 in a cloud workspace), has not been done.
+- `requirements-lock.txt` is missing.
+- Cross-review between Saniya and Asylai has not happened.

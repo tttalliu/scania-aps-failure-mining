@@ -12,6 +12,9 @@ models/*
 results/smoke/
 results/figures/smoke/
 
+# Local-only planning doc (kept on Saniya's disk, not in the repo)
+PROJECT_CONTEXT.md
+
 # Misc
 *.py[cod]
 .env

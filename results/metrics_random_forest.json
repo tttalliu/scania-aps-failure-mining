@@ -1,0 +1,53 @@
+{
+  "model": "random_forest",
+  "best_params": {
+    "model__n_estimators": 100,
+    "model__min_samples_leaf": 2,
+    "model__max_features": "sqrt",
+    "model__max_depth": null
+  },
+  "train": {
+    "threshold": 0.5,
+    "precision": 0.9962593516209476,
+    "recall": 0.99875,
+    "f1": 0.9975031210986267,
+    "roc_auc": 0.9999996292372881,
+    "pr_auc": 0.9999780675018627,
+    "confusion_matrix": [
+      [
+        47197,
+        3
+      ],
+      [
+        1,
+        799
+      ]
+    ],
+    "fp": 3,
+    "fn": 1,
+    "cost": 530,
+    "cost_per_1000": 11.041666666666666
+  },
+  "val": {
+    "threshold": 0.5,
+    "precision": 0.8571428571428571,
+    "recall": 0.69,
+    "f1": 0.7645429362880887,
+    "roc_auc": 0.9932309322033899,
+    "pr_auc": 0.8642825905881303,
+    "confusion_matrix": [
+      [
+        11777,
+        23
+      ],
+      [
+        62,
+        138
+      ]
+    ],
+    "fp": 23,
+    "fn": 62,
+    "cost": 31230,
+    "cost_per_1000": 2602.5
+  }
+}

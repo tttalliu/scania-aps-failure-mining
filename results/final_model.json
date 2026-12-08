@@ -1,0 +1,6 @@
+{
+  "model": "random_forest",
+  "threshold": 0.1184356325083193,
+  "validation_cost": 6010,
+  "validation_ap": 0.8642825905881303
+}
